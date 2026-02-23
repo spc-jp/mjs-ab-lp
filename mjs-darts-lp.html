@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ダーツマシン設置でリピート客が増える｜MJS株式会社</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111827;
+    --gold: #e8a922;
+    --gold-light: #f5c842;
+    --red: #c0392b;
+    --white: #f9f6f0;
+    --gray: #8b8b8b;
+    --section-bg: #0f1923;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a00 50%, #0a0a0a 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '🎯';
+    position: absolute;
+    font-size: 40vw;
+    opacity: 0.04;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1.25;
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .hero-cta {
+    animation: fadeDown 0.8s 0.6s ease both;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 900;
+    font-size: 1.1rem;
+    padding: 18px 40px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.05em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(232,169,34,0.5);
+  }
+
+  .btn-line {
+    background: #06c755;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 18px 32px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 4px;
+    transition: transform 0.2s;
+  }
+
+  .btn-line:hover { transform: translateY(-3px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    animation: bounce 2s infinite;
+  }
+
+  /* ── PAIN SECTION ── */
+  .pain {
+    background: #fff;
+    color: var(--black);
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  .pain-lead {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  .pain-lead span { color: var(--red); }
+
+  .pain-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .pain-card {
+    background: #f4f4f4;
+    border-left: 5px solid var(--red);
+    padding: 24px 28px;
+    flex: 1;
+    min-width: 220px;
+    max-width: 280px;
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .pain-card strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    color: var(--red);
+  }
+
+  .pain-bridge {
+    margin-top: 60px;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    font-weight: 900;
+    color: var(--black);
+  }
+
+  .pain-bridge em {
+    font-style: normal;
+    color: var(--gold);
+    background: var(--black);
+    padding: 4px 12px;
+  }
+
+  /* ── WHY DARTS ── */
+  .why {
+    background: var(--section-bg);
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 60px;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,169,34,0.2);
+    padding: 36px 28px;
+    text-align: left;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  .why-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(232,169,34,0.15);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .why-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+
+  .why-card h3 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--gold-light);
+  }
+
+  .why-card p {
+    font-size: 0.9rem;
+    color: #bbb;
+    line-height: 1.8;
+  }
+
+  /* ── VOICE ── */
+  .voice {
+    background: var(--black);
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .voice-card {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 32px 28px;
+    text-align: left;
+    position: relative;
+  }
+
+  .voice-card::before {
+    content: '❝';
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    line-height: 1;
+  }
+
+  .voice-card p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #ddd;
+    margin-bottom: 20px;
+    padding-top: 20px;
+  }
+
+  .voice-from {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .voice-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 8px; }
+
+  /* ── PLAN ── */
+  .plan {
+    background: var(--section-bg);
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  .plan-cards {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto 48px;
+  }
+
+  .plan-card {
+    background: #0f0f0f;
+    border: 1px solid #333;
+    padding: 40px 32px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 280px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .plan-card.recommend {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, #1a1200, #0f0f0f);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 4px 20px;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--gold-light);
+  }
+
+  .plan-price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .plan-price span { font-size: 1rem; color: #aaa; }
+
+  .plan-desc {
+    font-size: 0.85rem;
+    color: #aaa;
+    line-height: 1.8;
+    margin-top: 20px;
+  }
+
+  /* ── FLOW ── */
+  .flow {
+    background: #fff;
+    color: var(--black);
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  .flow .section-title { color: var(--black); }
+  .flow .section-label { color: var(--red); }
+
+  .flow-steps {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .flow-step {
+    flex: 1;
+    min-width: 180px;
+    max-width: 220px;
+    padding: 32px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  .flow-num {
+    width: 56px;
+    height: 56px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .flow-step h4 {
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .flow-step p {
+    font-size: 0.82rem;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    background: var(--black);
+    padding: 100px 20px;
+  }
+
+  .faq-inner { max-width: 700px; margin: 0 auto; }
+
+  .faq-item {
+    border-bottom: 1px solid #222;
+    padding: 28px 0;
+  }
+
+  .faq-q {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    cursor: pointer;
+    padding-bottom: 0;
+  }
+
+  .faq-q span:first-child {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .faq-a {
+    margin-top: 16px;
+    padding-left: 40px;
+    font-size: 0.9rem;
+    color: #bbb;
+    line-height: 1.9;
+  }
+
+  .faq-a span:first-child {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    color: #666;
+    margin-right: 12px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: linear-gradient(135deg, #1a0d00 0%, #2c1800 50%, #1a0d00 100%);
+    padding: 120px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: 'DARTS';
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 20vw;
+    color: rgba(232,169,34,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .cta-final h2 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .cta-final h2 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .cta-final p {
+    color: #ccc;
+    font-size: 1rem;
+    margin-bottom: 48px;
+    line-height: 1.9;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-tel {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    display: block;
+    margin-top: 40px;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-tel small {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.75rem;
+    color: #aaa;
+    display: block;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #555;
+  }
+
+  footer a { color: #777; text-decoration: none; margin: 0 12px; }
+
+  /* ── STICKY CTA ── */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(232,169,34,0.3);
+    padding: 14px 20px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    flex-wrap: wrap;
+  }
+
+  .sticky-cta span {
+    font-size: 0.85rem;
+    color: #ccc;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust {
+    background: var(--gold);
+    color: var(--black);
+    padding: 18px 20px;
+    text-align: center;
+  }
+
+  .trust-items {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    font-size: 0.9rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .trust-item .num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .flow-step:not(:last-child)::after { display: none; }
+    .hero h1 { font-size: 2rem; }
+    .sticky-cta span { display: none; }
+  }
+
+  /* WIREFRAME ANNOTATION STYLE */
+  .wf-note {
+    display: inline-block;
+    background: rgba(232,169,34,0.15);
+    border: 1px dashed var(--gold);
+    color: var(--gold);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    margin: 4px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================
+  WIREFRAME: MJS ダーツマシン LP
+  ターゲット: 飲食店オーナー / 開業予定者
+  用途: リスティング広告 / SNS広告
+  作成: ビジネス気づき劇場 × Claude
+======================================== -->
+
+<!-- ① ヒーロー SECTION -->
+<section class="hero">
+  <div style="position:relative; z-index:2; padding: 20px;">
+    <span class="hero-badge">🎯 飲食店オーナー限定｜初期費用0円で導入可能</span>
+    <h1>
+      お客さんが<br>
+      <em>「また来る店」</em><br>
+      に変わる
+    </h1>
+    <p class="hero-sub">
+      ダーツマシン1台で、<strong style="color:var(--gold)">滞在時間が伸び・ドリンクが追加注文され・リピーターが生まれる</strong>。<br>
+      全国500店舗以上の飲食店が選んだ、集客の切り札。
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">📞 無料相談してみる</a>
+      <a href="https://lin.ee/xP8K4xG" class="btn-line">💬 LINEで気軽に質問</a>
+    </div>
+    <div style="margin-top:20px;">
+      <span class="wf-note">※ 広告バナーからの流入に合わせてキャッチコピーを差し替え可能</span>
+    </div>
+  </div>
+  <div class="hero-scroll">▼ SCROLL</div>
+</section>
+
+<!-- ② 実績トラストバー -->
+<div class="trust reveal">
+  <div class="trust-items">
+    <div class="trust-item">
+      <span class="num">500</span>店舗以上の導入実績
+    </div>
+    <div class="trust-item">
+      <span class="num">30</span>年超の業界歴
+    </div>
+    <div class="trust-item">
+      <span class="num">0</span>円から始められる
+    </div>
+    <div class="trust-item">
+      🏆 日本初輸入の老舗
+    </div>
+  </div>
+</div>
+
+<!-- ③ ペイン SECTION：共感で掴む -->
+<section class="pain reveal">
+  <div>
+    <p class="pain-lead">
+      「一見さんはくるのに<span>リピートしない…」</span><br>
+      そのお悩み、ダーツで解決できます。
+    </p>
+    <div class="pain-cards">
+      <div class="pain-card">
+        <strong>😩 客単価が上がらない</strong>
+        料理だけだとすぐ帰ってしまう。
+        もう1杯・もう1品が取れない。
+      </div>
+      <div class="pain-card">
+        <strong>😮‍💨 差別化が難しい</strong>
+        近くに似たようなお店が増えた。
+        「選ばれる理由」が作れていない。
+      </div>
+      <div class="pain-card">
+        <strong>😰 SNSで発信しても反応が薄い</strong>
+        料理写真だけでは埋もれる。
+        シェアされる「体験」が足りない。
+      </div>
+      <div class="pain-card">
+        <strong>🤔 スタッフに頼りすぎ</strong>
+        人件費が高い。接客の質にバラつきがある。
+      </div>
+    </div>
+    <p class="pain-bridge" style="margin-top:60px;">
+      そのすべての解決策が、<em>ダーツマシン1台</em>にある。
+    </p>
+    <span class="wf-note">※ この悩みリストはA/Bテスト素材として差し替え推奨</span>
+  </div>
+</section>
+
+<!-- ④ なぜダーツが最強か SECTION -->
+<section class="why reveal">
+  <span class="section-label">WHY DARTS</span>
+  <h2 class="section-title">
+    ダーツマシンは<em>「接客してくれる従業員」</em>と同じ
+  </h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-num">01</span>
+      <span class="why-icon">⏱️</span>
+      <h3>滞在時間が伸びる</h3>
+      <p>ゲームに熱中するお客さんは平均30〜60分長く滞在。その間にドリンクの追加注文が自然に生まれます。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">02</span>
+      <span class="why-icon">🔄</span>
+      <h3>リピート率が上がる</h3>
+      <p>「もっと上手くなりたい」という動機でお客さんが繰り返し来店。料理目的とは違うリピート層が育ちます。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">03</span>
+      <span class="why-icon">📱</span>
+      <h3>SNSで自然に拡散される</h3>
+      <p>プレイ中の動画・ハイスコアの写真をお客さんが自発的に投稿。広告費ゼロの口コミ集客が生まれます。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">04</span>
+      <span class="why-icon">👥</span>
+      <h3>グループ客・宴会に刺さる</h3>
+      <p>「どこで飲もうか」の場所選びでダーツができる店が選ばれます。団体客の取り込みに直結します。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">05</span>
+      <span class="why-icon">🌐</span>
+      <h3>オンライン対戦で盛り上がり</h3>
+      <p>全国のプレイヤーとオンラインで対戦可能。常連さんが「ライバル」を作ってますます通い詰めます。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">06</span>
+      <span class="why-icon">💰</span>
+      <h3>初期費用ゼロで始められる</h3>
+      <p>レンタル・リース対応だからまとまった資金不要。小さく始めて効果を確認しながら運用できます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ お客様の声 -->
+<section class="voice reveal">
+  <span class="section-label">VOICE</span>
+  <h2 class="section-title">
+    導入したオーナーの<em>リアルな声</em>
+  </h2>
+  <div class="voice-grid">
+    <div class="voice-card">
+      <div class="voice-stars">★★★★★</div>
+      <p>設置した翌月から常連さんが増えました。「ダーツがあるから来た」というお客さんが毎週来てくれています。月の売上が1割以上アップしています。</p>
+      <div class="voice-from">🍺 居酒屋オーナー（横浜市）30代</div>
+    </div>
+    <div class="voice-card">
+      <div class="voice-stars">★★★★★</div>
+      <p>開業前から相談できたので、店のレイアウトからアドバイスしてもらえました。スタッフへの説明会もあって、スムーズに運用できています。</p>
+      <div class="voice-from">🍕 バル・オーナー（大阪市）40代</div>
+    </div>
+    <div class="voice-card">
+      <div class="voice-stars">★★★★☆</div>
+      <p>正直半信半疑でしたが、グループのお客さんがダーツ目当てで予約してくれるようになった。SNSにも投稿されてフォロワーも増えました。</p>
+      <div class="voice-from">🍜 ダイニングバー（東京都）50代</div>
+    </div>
+  </div>
+  <span class="wf-note" style="margin-top:32px; display:block; text-align:center;">
+    ※ 実際の導入事例・取材記事のリンクをここに追加予定
+  </span>
+</section>
+
+<!-- ⑥ プラン -->
+<section class="plan reveal">
+  <span class="section-label">PLAN</span>
+  <h2 class="section-title">
+    選べる3つの<em>導入プラン</em>
+  </h2>
+  <div class="plan-cards">
+    <div class="plan-card">
+      <div class="plan-name">🟡 レンタルプラン</div>
+      <div class="plan-price">月額 <span>〜</span>￥XX,XXX</div>
+      <div class="plan-desc">
+        初期費用なし<br>
+        メンテナンス込み<br>
+        最短1ヶ月〜<br>
+        まず試してみたい方に
+      </div>
+    </div>
+    <div class="plan-card recommend">
+      <div class="plan-badge">🔥 人気No.1</div>
+      <div class="plan-name">🥇 リースプラン</div>
+      <div class="plan-price">月額 <span>〜</span>￥XX,XXX</div>
+      <div class="plan-desc">
+        長期利用でお得<br>
+        最新機種に対応<br>
+        イベントサポート付き<br>
+        本格的に取り組みたい方に
+      </div>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">🔵 開業支援プラン</div>
+      <div class="plan-price">要<span>相談</span></div>
+      <div class="plan-desc">
+        店舗設計からサポート<br>
+        レイアウト提案込み<br>
+        スタッフ研修付き<br>
+        これから開業する方に
+      </div>
+    </div>
+  </div>
+  <p style="color:#aaa; font-size:0.85rem;">※ 料金は機種・エリア・ご契約内容により異なります。まずはお気軽にご相談ください。</p>
+  <span class="wf-note">※ 実際の価格はヒアリング後に提案。LP上は「要相談」または参考価格帯を表示推奨</span>
+</section>
+
+<!-- ⑦ 導入フロー -->
+<section class="flow reveal">
+  <span class="section-label" style="color:var(--red);">FLOW</span>
+  <h2 class="section-title">
+    お申し込みから設置まで<em>最短2週間</em>
+  </h2>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <h4>📞 無料相談</h4>
+      <p>電話・LINE・メールどれでもOK。現在の店舗状況をヒアリング</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <h4>🏪 現地調査</h4>
+      <p>担当者が無料で来店。最適な機種・設置場所をご提案</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <h4>📝 ご契約</h4>
+      <p>プランを確認して契約。初期費用不要のプランも選べます</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <h4>🎯 設置・研修</h4>
+      <p>専門スタッフが設置・スタッフへの操作説明まで対応</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <h4>🚀 集客スタート</h4>
+      <p>SNS活用・イベント企画などのサポートも継続して提供</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ FAQ -->
+<section class="faq reveal">
+  <div style="text-align:center; margin-bottom:60px;">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">よくある<em>ご質問</em></h2>
+  </div>
+  <div class="faq-inner">
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Q</span>
+        <span>店舗面積が小さくても設置できますか？</span>
+      </div>
+      <div class="faq-a">
+        <span>A</span>
+        コンパクトな機種もご用意しています。カウンター席横のちょっとしたスペースにも設置実績があります。まずは現地調査でご確認ください。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Q</span>
+        <span>初期費用はいくらかかりますか？</span>
+      </div>
+      <div class="faq-a">
+        <span>A</span>
+        レンタルプランなら初期費用0円からスタートできます。機種・エリアによって異なりますので、まずはご相談ください。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Q</span>
+        <span>故障したらどうなりますか？</span>
+      </div>
+      <div class="faq-a">
+        <span>A</span>
+        メンテナンスはすべてMJSが対応します。迅速に技術スタッフが訪問するので、オーナー様は機械の心配をする必要はありません。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Q</span>
+        <span>ダーツを知らないお客さんでも楽しめますか？</span>
+      </div>
+      <div class="faq-a">
+        <span>A</span>
+        はい、まったく問題ありません。初心者向けのガイドモードや練習モードがあり、スタッフへの接客説明資料もご提供します。
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Q</span>
+        <span>首都圏・関西以外でも対応できますか？</span>
+      </div>
+      <div class="faq-a">
+        <span>A</span>
+        エリア外の店舗様もお気軽にご相談ください。対応可否を含めてご案内いたします。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ 最終 CTA -->
+<section class="cta-final" id="contact">
+  <div style="position:relative; z-index:2;">
+    <h2>
+      今すぐ、<em>「また来る店」</em>を<br>
+      一緒に作りましょう。
+    </h2>
+    <p>
+      相談・見積もり・現地調査はすべて無料です。<br>
+      まずは気軽にお話しするところから始めませんか？
+    </p>
+    <div class="cta-btns">
+      <a href="https://mjs-co.net/contact" class="btn-primary" style="font-size:1.2rem; padding:22px 50px;">
+        📋 無料相談フォームへ
+      </a>
+      <a href="https://lin.ee/xP8K4xG" class="btn-line" style="font-size:1.1rem; padding:22px 36px;">
+        💬 LINEで相談する
+      </a>
+    </div>
+    <a class="cta-tel" href="tel:045-328-3741">
+      📞 045-328-3741
+      <small>首都圏受付 | 平日 10:00〜18:00</small>
+    </a>
+    <a class="cta-tel" href="tel:06-6710-9295" style="font-size:1.4rem; margin-top:8px;">
+      📞 06-6710-9295
+      <small>関西受付 | 平日 10:00〜18:00</small>
+    </a>
+    <div style="margin-top:40px;">
+      <span class="wf-note">※ フォーム送信後 → サンクスページ（LINE誘導 or 電話促進）に遷移推奨</span>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ FOOTER -->
+<footer>
+  <div style="margin-bottom:16px;">
+    <a href="https://mjs-co.net">HOME</a>
+    <a href="https://mjs-co.net/darts">ダーツマシン</a>
+    <a href="https://mjs-co.net/about">会社概要</a>
+    <a href="https://mjs-co.net/contact">お問い合わせ</a>
+  </div>
+  <p style="font-size:0.75rem; color:#444;">
+    〒224-0024 神奈川県横浜市都筑区東山田町887-2｜TEL: 045-328-3741<br>
+    大阪府公安委員会 第62112R052103　株式会社エム・ジェイ・エス
+  </p>
+  <p style="margin-top:12px; font-size:0.7rem; color:#333;">© MJS Co.,Ltd All Rights Reserved.</p>
+</footer>
+
+<!-- ⑪ スティッキーCTA（常時表示） -->
+<div class="sticky-cta">
+  <span>🎯 ダーツマシン導入のご相談は</span>
+  <a href="https://mjs-co.net/contact" class="btn-primary" style="font-size:0.85rem; padding:12px 24px;">無料相談する</a>
+  <a href="https://lin.ee/xP8K4xG" class="btn-line" style="font-size:0.85rem; padding:12px 20px;">LINEで質問</a>
+</div>
+
+<script>
+// スクロールリビール
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => io.observe(r));
+
+// FAQ アコーディオン（シンプル版）
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling;
+    const isOpen = a.style.display === 'block';
+    document.querySelectorAll('.faq-a').forEach(x => x.style.display = 'none');
+    if (!isOpen) a.style.display = 'block';
+  });
+});
+
+// デフォルトで最初のFAQを開く
+const firstA = document.querySelector('.faq-a');
+if (firstA) firstA.style.display = 'block';
+</script>
+
+</body>
+</html>

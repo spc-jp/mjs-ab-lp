@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ダーツマシン設置でリピート客が増える｜株式会社MJS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Oswald:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080c0f;--dark:#0f1923;--darker:#0a1118;
+  --gold:#d4a017;--gold-l:#f0bc30;--gold-dim:rgba(212,160,23,0.15);
+  --red:#b5251a;--red-l:#e03224;--white:#f5f0e8;
+  --gray:#7a8a96;--border:rgba(212,160,23,0.22);--card-bg:rgba(255,255,255,0.03);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;padding-bottom:80px;padding-top:50px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* A/B パネル */
+#ab-panel{position:fixed;top:0;left:0;right:0;background:linear-gradient(90deg,#1a0d2e,#0d1a2e);border-bottom:2px solid var(--gold);z-index:9999;padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ab-label{font-size:0.7rem;color:var(--gold);font-weight:900;letter-spacing:0.12em;white-space:nowrap}
+.ab-btn{font-size:0.72rem;padding:5px 13px;border:1px solid var(--border);background:transparent;color:#aaa;cursor:pointer;border-radius:2px;transition:all 0.2s;white-space:nowrap}
+.ab-btn.active{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:900}
+.ab-close{margin-left:auto;font-size:0.68rem;color:#555;cursor:pointer;padding:3px 10px;border:1px solid #333;border-radius:2px;background:transparent}
+.ab-close:hover{color:#aaa}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:60px 20px 100px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(180,120,0,0.12) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(181,37,26,0.08) 0%,transparent 60%),linear-gradient(170deg,#0a0e12 0%,#0f1923 50%,#080c0f 100%)}
+.hero-deco{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(80vw,700px);height:min(80vw,700px);border-radius:50%;pointer-events:none;border:1px solid rgba(212,160,23,0.04)}
+.hero-deco::after{content:'';position:absolute;inset:20%;border-radius:50%;border:2px solid rgba(212,160,23,0.04)}
+.hero-inner{position:relative;z-index:2;max-width:820px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-size:0.76rem;font-weight:900;padding:6px 18px;letter-spacing:0.08em;margin-bottom:28px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);animation:fadeSlide .7s ease both}
+.hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(2rem,5.5vw,4rem);font-weight:900;line-height:1.3;margin-bottom:22px;animation:fadeSlide .7s .15s ease both;transition:opacity .4s,transform .4s}
+.hero h1 .hl{color:var(--gold-l);position:relative;display:inline-block}
+.hero h1 .hl::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:3px;background:var(--gold);border-radius:2px}
+.hero-sub{font-size:clamp(.92rem,2.2vw,1.15rem);color:#c8c0b4;line-height:1.9;max-width:640px;margin:0 auto 40px;animation:fadeSlide .7s .3s ease both;transition:opacity .4s}
+.hero-sub strong{color:var(--gold-l)}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeSlide .7s .45s ease both}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--black);font-weight:900;font-size:1.05rem;padding:18px 40px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:filter .2s,transform .2s;cursor:pointer;border:none}
+.btn-gold:hover{filter:brightness(1.15);transform:translateY(-3px)}
+.btn-line{display:inline-flex;align-items:center;gap:8px;background:#06c755;color:#fff;font-weight:700;font-size:1rem;padding:18px 30px;border-radius:4px;transition:filter .2s,transform .2s}
+.btn-line:hover{filter:brightness(1.1);transform:translateY(-3px)}
+.hero-checks{margin-top:32px;font-size:.78rem;color:#555;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.hero-checks span::before{content:'✔ ';color:var(--gold)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--gold);font-size:.68rem;letter-spacing:.2em;animation:bounce 2s infinite}
+.scroll-hint::after{content:'▼';font-size:.85rem}
+
+/* TRUST BAR */
+.trust{background:var(--gold);padding:18px 20px}
+.trust-inner{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap;max-width:960px;margin:0 auto}
+.trust-item{display:flex;align-items:baseline;gap:4px;color:var(--black);font-weight:900}
+.trust-item .n{font-family:'Oswald',sans-serif;font-size:2rem;line-height:1}
+.trust-item .u{font-size:.82rem}
+.trust-sep{color:rgba(0,0,0,.2);font-size:1.4rem}
+
+/* SECTION */
+.sec{padding:90px 20px}
+.sec-in{max-width:1040px;margin:0 auto}
+.s-tag{font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--gold);display:block;margin-bottom:12px}
+.s-title{font-family:'Noto Serif JP',serif;font-size:clamp(1.5rem,3.6vw,2.6rem);font-weight:900;line-height:1.4;margin-bottom:52px}
+.s-title em{font-style:normal;color:var(--gold-l)}
+
+/* PAIN */
+.pain-sec{background:#fff;color:var(--black);text-align:center}
+.pain-lead{font-size:clamp(1.2rem,3.2vw,1.9rem);font-weight:900;line-height:1.7;margin-bottom:48px}
+.pain-lead .r{color:var(--red)}
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:56px}
+.pain-card{background:#f8f6f2;border-top:4px solid var(--red-l);padding:26px 20px;text-align:left}
+.pain-card .ico{font-size:1.7rem;margin-bottom:10px}
+.pain-card h4{font-size:.92rem;font-weight:900;color:var(--red);margin-bottom:7px}
+.pain-card p{font-size:.82rem;color:#555;line-height:1.8}
+.pain-bridge{background:var(--black);color:var(--white);padding:28px 36px;font-size:clamp(1rem,2.4vw,1.4rem);font-weight:900;line-height:1.6;display:inline-block}
+.pain-bridge em{font-style:normal;color:var(--gold-l)}
+
+/* WHY */
+.why-sec{background:var(--dark)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.why-card{background:var(--card-bg);border:1px solid var(--border);padding:34px 26px;position:relative;transition:border-color .3s,transform .3s,background .3s}
+.why-card:hover{border-color:var(--gold);transform:translateY(-5px);background:rgba(212,160,23,.05)}
+.why-card .num{font-family:'Oswald',sans-serif;font-size:3.8rem;color:rgba(212,160,23,.07);position:absolute;top:10px;right:16px;line-height:1;pointer-events:none}
+.why-card .ico{font-size:2rem;margin-bottom:14px;display:block}
+.why-card h3{font-size:1rem;font-weight:900;color:var(--gold-l);margin-bottom:9px}
+.why-card p{font-size:.86rem;color:#a0b0bc;line-height:1.85}
+
+/* CASE */
+.case-sec{background:var(--black)}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.case-card{background:var(--darker);border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.case-card:hover{transform:translateY(-5px);box-shadow:0 18px 48px rgba(0,0,0,.5)}
+.case-photo{height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;position:relative}
+.case-photo .ph-note{font-size:.7rem;background:rgba(0,0,0,.6);color:var(--gold);padding:4px 13px;border:1px dashed var(--gold);letter-spacing:.08em;position:relative;z-index:2}
+.case-photo .ph-ico{font-size:2.8rem;opacity:.45;position:relative;z-index:2}
+.cp-izakaya{background:linear-gradient(135deg,#1a0d00,#2c1500)}
+.cp-bar{background:linear-gradient(135deg,#000d1a,#001528)}
+.cp-dining{background:linear-gradient(135deg,#0d1a00,#152800)}
+.case-body{padding:26px 22px}
+.case-tag{font-size:.7rem;background:var(--gold-dim);color:var(--gold);border:1px solid var(--border);padding:3px 11px;display:inline-block;margin-bottom:12px;letter-spacing:.04em}
+.case-body h3{font-size:1rem;font-weight:900;margin-bottom:14px;line-height:1.5}
+.case-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.badge{font-size:.78rem;font-weight:900;padding:4px 12px;border-radius:2px}
+.badge-g{background:rgba(0,180,100,.12);border:1px solid rgba(0,180,100,.3);color:#4ecb82}
+.badge-y{background:var(--gold-dim);border:1px solid var(--border);color:var(--gold-l)}
+.case-body p{font-size:.83rem;color:#8898a8;line-height:1.85}
+
+/* PLAN */
+.plan-sec{background:var(--dark);text-align:center}
+.plan-note{font-size:.8rem;color:var(--gray);margin:-36px 0 44px;line-height:1.7}
+.plan-grid{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.plan-card{background:var(--darker);border:1px solid rgba(255,255,255,.08);padding:38px 26px;flex:1;min-width:245px;max-width:295px;position:relative;transition:border-color .3s,transform .3s;text-align:left}
+.plan-card:hover{transform:translateY(-4px)}
+.plan-card.rec{border-color:var(--gold);background:linear-gradient(160deg,rgba(212,160,23,.08),var(--darker))}
+.plan-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);font-size:.7rem;font-weight:900;padding:4px 20px;white-space:nowrap;letter-spacing:.04em}
+.plan-icon{font-size:1.7rem;margin-bottom:14px}
+.plan-name{font-size:.95rem;font-weight:900;color:var(--gold-l);margin-bottom:7px;letter-spacing:.04em}
+.plan-price-row{display:flex;align-items:baseline;gap:4px;margin-bottom:5px}
+.plan-price{font-family:'Oswald',sans-serif;font-size:2.4rem;font-weight:700;color:var(--white);line-height:1}
+.plan-unit{font-size:.82rem;color:var(--gray)}
+.plan-since{font-size:.7rem;color:var(--gray);margin-bottom:18px}
+.plan-div{border:none;border-top:1px solid rgba(255,255,255,.07);margin:18px 0}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.plan-list li{font-size:.81rem;color:#a0b0bc;padding-left:18px;position:relative;line-height:1.6}
+.plan-list li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:900}
+.plan-list li.na{color:#3a4650}
+.plan-list li.na::before{content:'—';color:#3a4650}
+.plan-disc{font-size:.77rem;color:var(--gray);line-height:1.8;border:1px dashed rgba(255,255,255,.1);padding:18px 22px;max-width:700px;margin:0 auto;text-align:left}
+.plan-disc strong{color:var(--gold);display:block;margin-bottom:5px}
+
+/* VOICE */
+.voice-sec{background:var(--black)}
+.voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:22px;margin-bottom:36px}
+.voice-card{background:var(--darker);border:1px solid rgba(255,255,255,.07);padding:30px 26px;position:relative;transition:border-color .3s}
+.voice-card:hover{border-color:rgba(212,160,23,.4)}
+.qmark{font-family:'Oswald',sans-serif;font-size:3.8rem;color:var(--gold);opacity:.18;position:absolute;top:6px;left:14px;line-height:1}
+.v-stars{color:var(--gold);font-size:.9rem;margin-bottom:12px}
+.v-text{font-size:.88rem;color:#c0ccd4;line-height:1.9;margin-bottom:22px;padding-top:6px}
+.v-from{display:flex;align-items:center;gap:13px}
+.avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;flex-shrink:0;border:2px solid var(--border);position:relative;overflow:hidden}
+.av-ph{position:absolute;bottom:-1px;font-size:.52rem;color:rgba(255,255,255,.4);text-align:center;width:100%}
+.av-a{background:linear-gradient(135deg,#2c1800,#5c3c10)}
+.av-b{background:linear-gradient(135deg,#001828,#003050)}
+.av-c{background:linear-gradient(135deg,#0d200d,#1a4020)}
+.av-d{background:linear-gradient(135deg,#200010,#480030)}
+.v-name{font-size:.9rem;font-weight:900;color:var(--white)}
+.v-profile{font-size:.73rem;color:var(--gray);margin-top:2px}
+.v-ph-note{font-size:.68rem;color:rgba(212,160,23,.45);border:1px dashed rgba(212,160,23,.25);padding:2px 7px;margin-top:3px;display:inline-block}
+
+/* FLOW */
+.flow-sec{background:#fff;color:var(--black)}
+.flow-sec .s-tag{color:var(--red)}
+.flow-sec .s-title{color:var(--black)}
+.flow-sec .s-title em{color:var(--red)}
+.flow-track{display:flex;gap:0;position:relative;flex-wrap:wrap;justify-content:center}
+.flow-step{flex:1;min-width:155px;max-width:195px;padding:26px 14px;text-align:center;position:relative}
+.flow-step:not(:last-child)::after{content:'';position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:13px solid var(--gold);z-index:2}
+.flow-circle{width:56px;height:56px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:var(--black);box-shadow:0 4px 18px rgba(212,160,23,.4)}
+.flow-step h4{font-size:.92rem;font-weight:900;margin-bottom:7px;color:var(--black)}
+.flow-step p{font-size:.76rem;color:#666;line-height:1.7}
+.flow-badge{font-size:.68rem;background:var(--red-l);color:#fff;padding:2px 9px;border-radius:2px;margin-top:7px;display:inline-block;font-weight:700}
+
+/* FAQ */
+.faq-sec{background:var(--darker)}
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.08)}
+.faq-q{display:flex;gap:14px;align-items:flex-start;padding:22px 6px;cursor:pointer;user-select:none;transition:color .2s}
+.faq-q:hover{color:var(--gold-l)}
+.ql{font-family:'Oswald',sans-serif;font-size:1.4rem;color:var(--gold);flex-shrink:0;line-height:1.2}
+.qt{font-size:.93rem;font-weight:700;line-height:1.6;flex:1}
+.arr{font-size:.95rem;color:var(--gray);transition:transform .3s;flex-shrink:0;margin-top:2px}
+.faq-item.open .arr{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s;padding:0 6px 0 42px}
+.faq-item.open .faq-a{max-height:280px;padding:0 6px 22px 42px}
+.faq-a p{font-size:.86rem;color:#8090a0;line-height:1.9}
+
+/* CTA FINAL */
+.cta-sec{background:linear-gradient(140deg,#12080a,#1a1000 40%,#080c12);padding:110px 20px;text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'MJS';position:absolute;font-family:'Oswald',sans-serif;font-size:30vw;color:rgba(212,160,23,.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
+.cta-in{position:relative;z-index:2}
+.cta-sec h2{font-family:'Noto Serif JP',serif;font-size:clamp(1.7rem,4.5vw,2.8rem);font-weight:900;line-height:1.5;margin-bottom:14px}
+.cta-sec h2 em{font-style:normal;color:var(--gold-l)}
+.cta-sec p{color:#9aa4ae;font-size:1rem;margin-bottom:48px;line-height:1.9}
+.cta-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.btn-lg{font-size:1.12rem;padding:22px 48px}
+.cta-tels{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
+.tel-block{text-align:center}
+.tel-area{font-size:.73rem;color:var(--gray);letter-spacing:.12em;margin-bottom:4px}
+.tel-num{font-family:'Oswald',sans-serif;font-size:1.9rem;color:var(--gold-l);letter-spacing:.04em}
+.tel-hours{font-size:.7rem;color:#484e56;margin-top:3px}
+
+/* STICKY */
+.sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(8,12,15,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:11px 18px;display:flex;gap:11px;align-items:center;justify-content:center;z-index:9000;flex-wrap:wrap}
+.sticky-msg{font-size:.8rem;color:#8090a0}
+.btn-sm{font-size:.82rem;padding:11px 22px}
+
+footer{background:#030608;padding:36px 20px 22px;text-align:center}
+.footer-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.footer-links a{font-size:.8rem;color:#3a4450;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+footer p{font-size:.7rem;color:#232c34;line-height:1.8}
+
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+@media(max-width:640px){
+  .flow-step:not(:last-child)::after{display:none}
+  #ab-panel{gap:7px}
+  .ab-btn{font-size:.66rem;padding:4px 9px}
+  .trust-sep{display:none}
+  .sticky-msg{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== A/B パネル ===== -->
+<div id="ab-panel">
+  <span class="ab-label">🔬 A/Bテスト切替</span>
+  <button class="ab-btn active" onclick="setAB('A')">A：リピート訴求</button>
+  <button class="ab-btn" onclick="setAB('B')">B：売上アップ訴求</button>
+  <button class="ab-btn" onclick="setAB('C')">C：開業者向け</button>
+  <button class="ab-btn" onclick="setAB('D')">D：差別化訴求</button>
+  <button class="ab-close" onclick="document.getElementById('ab-panel').style.display='none'">✕ 非表示</button>
+</div>
+
+<!-- ① HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-inner">
+    <div class="hero-tag" id="hero-tag">🎯 飲食店オーナー限定 | 初期費用0円プランあり</div>
+    <h1 data-ab="h1">
+      お客さんが<br>
+      <span class="hl">「また来る店」</span>に<br>
+      変わる一手がある
+    </h1>
+    <p class="hero-sub" data-ab="sub">
+      ダーツマシン1台で、<strong>滞在時間が伸び・ドリンク追加が増え・リピーターが育つ</strong>。<br>
+      全国500店舗以上の飲食店が選んだ、集客の切り札をあなたの店にも。
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-gold btn-lg">📋 無料相談してみる</a>
+      <a href="https://lin.ee/xP8K4xG" class="btn-line">💬 LINEで気軽に相談</a>
+    </div>
+    <div class="hero-checks">
+      <span>相談・見積もり・現地調査すべて無料</span>
+      <span>最短2週間で設置完了</span>
+      <span>メンテナンスもMJSにおまかせ</span>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ② TRUST BAR -->
+<div class="trust reveal">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="n">500</span><span class="u">店舗以上の導入実績</span></div>
+    <span class="trust-sep">|</span>
+    <div class="trust-item"><span class="n">30</span><span class="u">年超の業界歴</span></div>
+    <span class="trust-sep">|</span>
+    <div class="trust-item"><span class="n">0</span><span class="u">円から始められる</span></div>
+    <span class="trust-sep">|</span>
+    <div class="trust-item"><span class="n">🏆</span><span class="u"> 日本初輸入の老舗企業</span></div>
+  </div>
+</div>
+
+<!-- ③ PAIN -->
+<section class="sec pain-sec">
+  <div class="sec-in">
+    <p class="pain-lead reveal">「一見さんはくるのに、<span class="r">リピートしてくれない…」</span><br>そのお悩み、今すぐ解決できます。</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal d1"><div class="ico">😩</div><h4>客単価が上がらない</h4><p>料理だけでは会計が伸びない。もう1杯の"きっかけ"が店内にない。</p></div>
+      <div class="pain-card reveal d2"><div class="ico">🏃</div><h4>食べたらすぐ帰ってしまう</h4><p>食事が済んだらそれで終わり。滞在時間が短く売上が伸びない。</p></div>
+      <div class="pain-card reveal d3"><div class="ico">📱</div><h4>SNSで投稿されない</h4><p>料理写真だけでは埋もれる。「シェアしたくなる体験」がない。</p></div>
+      <div class="pain-card reveal d1"><div class="ico">😰</div><h4>近くに似た店が増えた</h4><p>価格競争は消耗するだけ。「ここだけの体験」が作れていない。</p></div>
+    </div>
+    <p class="pain-bridge reveal">そのすべてを解決する「仕掛け」が、<em>ダーツマシン1台</em>にある。</p>
+  </div>
+</section>
+
+<!-- ④ WHY DARTS -->
+<section class="sec why-sec">
+  <div class="sec-in">
+    <span class="s-tag">WHY DARTS</span>
+    <h2 class="s-title reveal">ダーツマシンは<em>「接客してくれる従業員」</em>と同じ価値を生む</h2>
+    <div class="why-grid">
+      <div class="why-card reveal d1"><span class="num">01</span><span class="ico">⏱️</span><h3>滞在時間が30〜60分伸びる</h3><p>ゲームに熱中するお客さんはつい長居。その時間がドリンク追加に直結し、自然に客単価が上がります。</p></div>
+      <div class="why-card reveal d2"><span class="num">02</span><span class="ico">🔁</span><h3>「うまくなりたい」でリピートされる</h3><p>料理目的とは別のリピート動機が生まれます。「もっと練習したい」で来店頻度が上がり固定客が育ちます。</p></div>
+      <div class="why-card reveal d3"><span class="num">03</span><span class="ico">📸</span><h3>お客さん自身がSNSで発信してくれる</h3><p>ハイスコアや白熱の対戦動画をお客さんが自発的に投稿。広告費ゼロで口コミ集客が回ります。</p></div>
+      <div class="why-card reveal d1"><span class="num">04</span><span class="ico">👥</span><h3>「どこで飲もう」でこの店が選ばれる</h3><p>グループの場所選びでダーツができる店は一歩リード。宴会・女子会・2次会需要を取り込めます。</p></div>
+      <div class="why-card reveal d2"><span class="num">05</span><span class="ico">🌐</span><h3>オンライン対戦が常連化を加速する</h3><p>ネット対戦でライバルができたお客さんは毎週来る動機が生まれます。コミュニティが店を支えます。</p></div>
+      <div class="why-card reveal d3"><span class="num">06</span><span class="ico">💴</span><h3>初期費用0円から始められる</h3><p>レンタル・リース対応でまとまった資金が不要。まず試して効果確認してから本格運用に切り替えできます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ CASE STUDY -->
+<section class="sec case-sec">
+  <div class="sec-in">
+    <span class="s-tag">CASE STUDY</span>
+    <h2 class="s-title reveal"><em>導入事例</em>——実際の店舗でどう変わったか</h2>
+    <div class="case-grid">
+
+      <div class="case-card reveal d1">
+        <div class="case-photo cp-izakaya">
+          <span class="ph-ico">🍺</span>
+          <span class="ph-note">📷 店舗写真（取材後に差し替え）</span>
+        </div>
+        <div class="case-body">
+          <span class="case-tag">居酒屋 / 横浜市 / 30席</span>
+          <h3>「週3でくる常連が生まれた」<br>月商15%アップを達成</h3>
+          <div class="case-badges">
+            <span class="badge badge-g">↑ 月商 +15%</span>
+            <span class="badge badge-g">↑ 滞在時間 +45分</span>
+            <span class="badge badge-y">リピート客 3倍</span>
+          </div>
+          <p>設置前は週1来るかどうかだったお客さんが、ダーツ仲間と「毎週木曜に練習しに来る」習慣が生まれました。ドリンクの追加注文が増え、グループ予約も増加。SNS口コミ投稿もゼロから月10件以上になりました。</p>
+        </div>
+      </div>
+
+      <div class="case-card reveal d2">
+        <div class="case-photo cp-bar">
+          <span class="ph-ico">🍸</span>
+          <span class="ph-note">📷 店舗写真（取材後に差し替え）</span>
+        </div>
+        <div class="case-body">
+          <span class="case-tag">スポーツバー / 大阪市 / 20席</span>
+          <h3>「ダーツ目当て」の予約が<br>全体の4割を占めるように</h3>
+          <div class="case-badges">
+            <span class="badge badge-g">↑ 予約数 +40%</span>
+            <span class="badge badge-g">↑ 客単価 +800円</span>
+            <span class="badge badge-y">SNS拡散 月30件</span>
+          </div>
+          <p>料理目的客とダーツ目的客の2層の集客に成功。仕事帰りの20〜30代が「軽く1ゲームしたい」と気軽に来店する流れが定着しました。インスタ投稿がきっかけで遠方からの来店も増えています。</p>
+        </div>
+      </div>
+
+      <div class="case-card reveal d3">
+        <div class="case-photo cp-dining">
+          <span class="ph-ico">🍽️</span>
+          <span class="ph-note">📷 店舗写真（取材後に差し替え）</span>
+        </div>
+        <div class="case-body">
+          <span class="case-tag">ダイニングバー / 東京都 / 開業時から導入</span>
+          <h3>開業時から導入で<br>「来る理由」を最初から作れた</h3>
+          <div class="case-badges">
+            <span class="badge badge-g">開業3ヶ月で黒字転換</span>
+            <span class="badge badge-y">常連率 68%</span>
+          </div>
+          <p>店舗レイアウトの段階からダーツを組み込み、内装との調和も実現。開業早期のSNS拡散にも貢献し、競合の多いエリアで着実に差別化できています。</p>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:28px;font-size:.77rem;color:#3a4652">※ 上記は実際の導入事例をもとにした構成例です。写真・数値は取材後に差し替えます。</p>
+  </div>
+</section>
+
+<!-- ⑥ PLAN -->
+<section class="sec plan-sec">
+  <div class="sec-in">
+    <span class="s-tag">PLAN &amp; PRICE</span>
+    <h2 class="s-title reveal" style="text-align:center">選べる3つの<em>導入プラン</em></h2>
+    <p class="plan-note">すべてのプランに初回無料相談・現地調査・設置サポートが含まれます</p>
+    <div class="plan-grid">
+
+      <div class="plan-card reveal d1">
+        <div class="plan-icon">🟡</div>
+        <div class="plan-name">レンタルプラン</div>
+        <div class="plan-price-row"><span class="plan-price">15,000</span><span class="plan-unit">円〜 / 月</span></div>
+        <div class="plan-since">税別・機種・エリアにより変動</div>
+        <hr class="plan-div">
+        <ul class="plan-list">
+          <li>初期費用 0円</li>
+          <li>メンテナンス込み</li>
+          <li>最短1ヶ月から利用可</li>
+          <li>機種の途中変更可</li>
+          <li class="na">長期割引なし</li>
+          <li class="na">開業支援なし</li>
+        </ul>
+      </div>
+
+      <div class="plan-card rec reveal d2">
+        <div class="plan-ribbon">🔥 選ばれてNo.1</div>
+        <div class="plan-icon">🥇</div>
+        <div class="plan-name">リースプラン</div>
+        <div class="plan-price-row"><span class="plan-price">9,800</span><span class="plan-unit">円〜 / 月</span></div>
+        <div class="plan-since">税別・3年契約の場合</div>
+        <hr class="plan-div">
+        <ul class="plan-list">
+          <li>初期費用 0円</li>
+          <li>メンテナンス込み</li>
+          <li>長期利用で月額お得</li>
+          <li>イベントサポート付き</li>
+          <li>SNS集客アドバイス</li>
+          <li class="na">開業支援なし</li>
+        </ul>
+      </div>
+
+      <div class="plan-card reveal d3">
+        <div class="plan-icon">🔵</div>
+        <div class="plan-name">開業支援プラン</div>
+        <div class="plan-price-row"><span class="plan-price" style="font-size:1.8rem">要</span><span class="plan-unit">相談</span></div>
+        <div class="plan-since">店舗規模・希望により個別見積</div>
+        <hr class="plan-div">
+        <ul class="plan-list">
+          <li>店舗設計からご提案</li>
+          <li>レイアウト設計込み</li>
+          <li>スタッフ接客研修付き</li>
+          <li>集客プラン策定</li>
+          <li>SNS運用サポート</li>
+          <li>開業後フォローあり</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="plan-disc reveal">
+      <strong>📌 料金について</strong>
+      上記は参考価格です。実際の料金は設置機種・エリア・ご契約期間によって異なります。
+      まずは無料相談のうえ、お店の状況に合わせた最適なプランをご提案いたします。
+      相談・見積もり・現地調査はすべて無料です。
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ VOICE -->
+<section class="sec voice-sec">
+  <div class="sec-in">
+    <span class="s-tag">VOICE</span>
+    <h2 class="s-title reveal">導入したオーナーの<em>リアルな声</em></h2>
+    <div class="voice-grid">
+
+      <div class="voice-card reveal d1">
+        <div class="qmark">"</div>
+        <div class="v-stars">★★★★★</div>
+        <p class="v-text">設置した翌月から「ダーツがあるから来た」というお客さんが毎週来てくれます。以前は週1だった常連さんが週3で来るように。月の売上は体感で15%は上がっています。最初は半信半疑でしたが、やってよかったです。</p>
+        <div class="v-from">
+          <div class="avatar av-a">田<div class="av-ph">写真</div></div>
+          <div>
+            <div class="v-name">田中 誠一さん（仮名）</div>
+            <div class="v-profile">居酒屋オーナー / 横浜市 / 60席 / 導入2年</div>
+            <div class="v-ph-note">📷 実名・顔写真は取材後に差し替え</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card reveal d2">
+        <div class="qmark">"</div>
+        <div class="v-stars">★★★★★</div>
+        <p class="v-text">開業前から相談できたので、店のレイアウトから一緒に考えてもらえました。「ここにダーツを置くと動線がこうなる」という具体的なアドバイスが助かりました。SNSでの反響も大きく、遠方からのお客さんも来てくれています。</p>
+        <div class="v-from">
+          <div class="avatar av-b">中<div class="av-ph">写真</div></div>
+          <div>
+            <div class="v-name">中村 彩香さん（仮名）</div>
+            <div class="v-profile">スポーツバー / 大阪市 / 開業時から導入</div>
+            <div class="v-ph-note">📷 実名・顔写真は取材後に差し替え</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card reveal d3">
+        <div class="qmark">"</div>
+        <div class="v-stars">★★★★☆</div>
+        <p class="v-text">故障したときにすぐ連絡が取れて、翌日には直してもらえました。機械のことを心配しなくていいのがすごく楽です。宴会でダーツゲームをするのが定番になり、幹事さんに選んでもらえるお店になってきました。</p>
+        <div class="v-from">
+          <div class="avatar av-c">鈴<div class="av-ph">写真</div></div>
+          <div>
+            <div class="v-name">鈴木 健二さん（仮名）</div>
+            <div class="v-profile">ダイニングバー / 東京都渋谷区 / 導入1年半</div>
+            <div class="v-ph-note">📷 実名・顔写真は取材後に差し替え</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card reveal d1">
+        <div class="qmark">"</div>
+        <div class="v-stars">★★★★★</div>
+        <p class="v-text">もともと料理の評価は高かったんですが、近所に競合が増えてきて悩んでいました。ダーツ導入後は「あの店ダーツできるよ」と言われることが増えて、紹介で来てくれるお客さんが明らかに増えました。口コミの質が変わりましたね。</p>
+        <div class="v-from">
+          <div class="avatar av-d">山<div class="av-ph">写真</div></div>
+          <div>
+            <div class="v-name">山田 優子さん（仮名）</div>
+            <div class="v-profile">和食ダイニング / 神奈川県川崎市 / 導入8ヶ月</div>
+            <div class="v-ph-note">📷 実名・顔写真は取材後に差し替え</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center;font-size:.76rem;color:#3a4652">※ 上記の声は取材予定の構成例です。実際の声・実名・写真は取材後に差し替えます。</p>
+  </div>
+</section>
+
+<!-- ⑧ FLOW -->
+<section class="sec flow-sec">
+  <div class="sec-in">
+    <span class="s-tag">FLOW</span>
+    <h2 class="s-title reveal" style="text-align:center">お問い合わせから設置まで<em>最短2週間</em></h2>
+    <div class="flow-track">
+      <div class="flow-step reveal d1">
+        <div class="flow-circle">1</div>
+        <h4>📞 無料相談</h4>
+        <p>電話・LINE・メールどれでもOK。現在の悩みをお聞かせください</p>
+        <span class="flow-badge">即日〜翌日対応</span>
+      </div>
+      <div class="flow-step reveal d2">
+        <div class="flow-circle">2</div>
+        <h4>🏪 現地調査</h4>
+        <p>担当者が無料で来店。最適な機種・設置場所をご提案します</p>
+        <span class="flow-badge">3〜5営業日以内</span>
+      </div>
+      <div class="flow-step reveal d3">
+        <div class="flow-circle">3</div>
+        <h4>📝 お見積り・契約</h4>
+        <p>プラン・料金を確認してご契約。不明点はいつでもご相談を</p>
+        <span class="flow-badge">1週間以内</span>
+      </div>
+      <div class="flow-step reveal d1">
+        <div class="flow-circle">4</div>
+        <h4>🎯 設置・研修</h4>
+        <p>専門スタッフが設置。スタッフへの操作説明まで対応します</p>
+        <span class="flow-badge">最短2週間</span>
+      </div>
+      <div class="flow-step reveal d2">
+        <div class="flow-circle">5</div>
+        <h4>🚀 集客スタート</h4>
+        <p>SNS活用・イベント企画など設置後の集客サポートも継続提供</p>
+        <span class="flow-badge">継続サポート</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ FAQ -->
+<section class="sec faq-sec">
+  <div class="sec-in">
+    <span class="s-tag">FAQ</span>
+    <h2 class="s-title reveal" style="text-align:center">よくある<em>ご質問</em></h2>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <div class="faq-q"><span class="ql">Q</span><span class="qt">店舗面積が小さくても設置できますか？</span><span class="arr">▼</span></div>
+        <div class="faq-a"><p>コンパクトな機種もご用意しています。カウンター横の1畳ほどのスペースへの設置実績もございます。まずは現地調査でご確認ください。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="ql">Q</span><span class="qt">初期費用はいくらかかりますか？</span><span class="arr">▼</span></div>
+        <div class="faq-a"><p>レンタルプランは初期費用0円からスタートできます。機種・エリアによって月額費用が変わりますので、まずは無料相談でお聞かせください。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="ql">Q</span><span class="qt">機械が故障したらどうなりますか？</span><span class="arr">▼</span></div>
+        <div class="faq-a"><p>メンテナンスはすべてMJSが対応します。迅速に技術スタッフが訪問するので、オーナー様が機械の心配をする必要はありません。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="ql">Q</span><span class="qt">ダーツを知らないお客さんでも楽しめますか？</span><span class="arr">▼</span></div>
+        <div class="faq-a"><p>初心者向けのガイドモード・練習モードがあります。スタッフ向けの接客説明資料もご提供しますので、安心して運用できます。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="ql">Q</span><span class="qt">首都圏・関西以外でも対応できますか？</span><span class="arr">▼</span></div>
+        <div class="faq-a"><p>エリア外でもお気軽にご相談ください。対応可否を含めてご案内いたします。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="ql">Q</span><span class="qt">途中でプラン変更やキャンセルはできますか？</span><span class="arr">▼</span></div>
+        <div class="faq-a"><p>レンタルプランは比較的柔軟に変更・解約に対応しています。リースプランは契約期間がありますので、詳細は契約時にご確認ください。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ CTA FINAL -->
+<section class="cta-sec" id="contact">
+  <div class="cta-in">
+    <h2>今すぐ、<em>「また来る店」</em>を<br>一緒に作りましょう。</h2>
+    <p>相談・見積もり・現地調査はすべて無料。<br>まず話を聞いてから決めても遅くありません。</p>
+    <div class="cta-btns">
+      <a href="https://mjs-co.net/contact" class="btn-gold btn-lg">📋 無料相談フォームへ</a>
+      <a href="https://lin.ee/xP8K4xG" class="btn-line btn-lg">💬 LINEで相談する</a>
+    </div>
+    <div class="cta-tels">
+      <div class="tel-block">
+        <div class="tel-area">首都圏（神奈川・東京・埼玉ほか）</div>
+        <a href="tel:045-328-3741" class="tel-num">📞 045-328-3741</a>
+        <div class="tel-hours">平日 10:00〜18:00</div>
+      </div>
+      <div class="tel-block">
+        <div class="tel-area">関西（大阪・京都・奈良ほか）</div>
+        <a href="tel:06-6710-9295" class="tel-num">📞 06-6710-9295</a>
+        <div class="tel-hours">平日 10:00〜18:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://mjs-co.net">ホーム</a>
+    <a href="https://mjs-co.net/darts">ダーツマシン詳細</a>
+    <a href="https://mjs-co.net/hipong">ゲームマシン</a>
+    <a href="https://mjs-co.net/about">会社概要</a>
+    <a href="https://mjs-co.net/contact">お問い合わせ</a>
+  </div>
+  <p>〒224-0024 神奈川県横浜市都筑区東山田町887-2 TEL: 045-328-3741<br>大阪府公安委員会 第62112R052103　株式会社エム・ジェイ・エス<br>© MJS Co.,Ltd All Rights Reserved.</p>
+</footer>
+
+<!-- STICKY -->
+<div class="sticky">
+  <span class="sticky-msg">🎯 ダーツマシン導入のご相談は →</span>
+  <a href="https://mjs-co.net/contact" class="btn-gold btn-sm">無料相談</a>
+  <a href="https://lin.ee/xP8K4xG" class="btn-line btn-sm">LINE相談</a>
+  <a href="tel:045-328-3741" class="btn-line btn-sm" style="background:#e67e22">📞 電話する</a>
+</div>
+
+<script>
+const abData={
+  A:{tag:'🎯 飲食店オーナー限定 | 初期費用0円プランあり',h1:'お客さんが<br><span class="hl">「また来る店」</span>に<br>変わる一手がある',sub:'ダーツマシン1台で、<strong>滞在時間が伸び・ドリンク追加が増え・リピーターが育つ</strong>。<br>全国500店舗以上の飲食店が選んだ、集客の切り札をあなたの店にも。'},
+  B:{tag:'💰 月商アップを狙う飲食店オーナーへ | 初期費用0円',h1:'客単価が<br><span class="hl">自然に上がる</span><br>仕組みを作ろう',sub:'滞在時間が伸びれば、ドリンク追加注文は自然に増える。<strong>月商10〜20%アップ</strong>を実現した飲食店が続出。ダーツマシン1台が売上の「構造」を変えます。'},
+  C:{tag:'🏪 これから開業するオーナーへ | 店作りの段階から相談OK',h1:'開業前から<br><span class="hl">「選ばれる理由」</span>を<br>仕込んでおこう',sub:'開業してから集客を考えるのは遅い。<strong>「ダーツができるお店」という個性</strong>を最初から作ることで、オープン初日から差別化できる店が生まれます。'},
+  D:{tag:'🔥 競合と差別化したい飲食店オーナーへ',h1:'近くに似た店が<br>増えても、<br><span class="hl">負けない店</span>になれる',sub:'料理だけでは選ばれない時代。<strong>「ダーツができるあの店」</strong>と一言で言ってもらえる個性が、価格競争から抜け出す最速の方法です。'}
+};
+
+function setAB(c){
+  document.querySelectorAll('.ab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  const d=abData[c];
+  document.getElementById('hero-tag').innerHTML=d.tag;
+  const h=document.querySelector('[data-ab="h1"]');
+  h.style.opacity='0';h.style.transform='translateY(-16px)';
+  setTimeout(()=>{h.innerHTML=d.h1;h.style.transition='opacity .4s,transform .4s';h.style.opacity='1';h.style.transform='translateY(0)'},200);
+  const s=document.querySelector('[data-ab="sub"]');
+  s.style.opacity='0';
+  setTimeout(()=>{s.innerHTML=d.sub;s.style.transition='opacity .4s';s.style.opacity='1'},300);
+}
+
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.closest('.faq-item');
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
